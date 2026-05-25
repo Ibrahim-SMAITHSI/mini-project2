@@ -1,0 +1,113 @@
+/* ==============================
+   TODO FORM STYLES
+   ============================== */
+
+.todo-form {
+  background-color: var(--background);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.875rem 1.25rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--background);
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  background-color: rgba(99, 102, 241, 0.02);
+}
+
+.todo-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.todo-form .btn-primary {
+  white-space: nowrap;
+  min-width: fit-content;
+}
+
+.todo-form .btn-primary span:first-child {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.char-counter {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  text-align: right;
+  margin-bottom: 0;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 768px) {
+  .todo-form {
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .todo-input {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .todo-form .btn-primary {
+    width: 100%;
+  }
+
+  .char-counter {
+    text-align: left;
+    margin-top: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .todo-form {
+    padding: 1rem;
+  }
+
+  .form-group {
+    gap: 0.5rem;
+  }
+
+  .todo-input {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .todo-form .btn-primary span:last-child {
+    display: none;
+  }
+
+  .todo-form .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,138 @@
+/* ==============================
+   TODO ITEM STYLES
+   ============================== */
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--background);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: var(--transition);
+  animation: slideIn 0.3s ease-out;
+}
+
+.todo-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Icon / Checkbox */
+.todo-item-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Teks tugas */
+.todo-item-text {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--text-primary);
+  word-break: break-word;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Tombol hapus */
+.todo-item-delete {
+  flex-shrink: 0;
+  padding: 0.5rem 0.75rem;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  font-size: 1.25rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  transition: var(--transition);
+}
+
+.todo-item-delete:hover {
+  background-color: var(--danger-color);
+  color: white;
+  border-color: var(--danger-color);
+  transform: scale(1.1) rotate(90deg);
+}
+
+.todo-item-delete:active {
+  transform: scale(0.95) rotate(90deg);
+}
+
+/* ==============================
+   ANIMATION
+   ============================== */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 768px) {
+  .todo-item {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .todo-item-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .todo-item-text {
+    font-size: 0.95rem;
+  }
+
+  .todo-item-delete {
+    padding: 0.45rem 0.6rem;
+    min-width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .todo-item {
+    padding: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .todo-item-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+
+  .todo-item-text {
+    font-size: 0.9rem;
+  }
+
+  .todo-item-delete {
+    padding: 0.4rem 0.5rem;
+    min-width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+}
